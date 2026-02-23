@@ -1,0 +1,242 @@
+-- ts file was generated at discord.gg/25ms
+-- used is a skid
+
+if not _G.SS_LOADED then
+    _G.SS_LOADED = true
+    if not game:IsLoaded() then
+        game.Loaded:Wait()
+    end
+    local vu1 = game:GetService("Players")
+    local vu2 = game:GetService("RunService")
+    local vu3 = game:GetService("StarterGui")
+    local vu4 = game:GetService("UserInputService")
+    local v5 = game:GetService("Workspace")
+    local vu6 = vu1.LocalPlayer
+    local v7 = vu6.Character
+    local vu8 = v5.CurrentCamera
+    local v9 = Instance.new("Tool")
+    v9.Name = "Picker"
+    v9.RequiresHandle = false
+    v9.CanBeDropped = false
+    v9.Parent = vu6.Backpack
+    local vu10 = nil
+    local vu11 = nil
+    local vu12 = nil
+    local vu13 = nil
+    local vu14 = nil
+    local vu15 = {
+        Raycast = {
+            ArgCountRequired = 3,
+            Args = {
+                "Instance",
+                "Vector3",
+                "Vector3",
+                "RaycastParams"
+            }
+        }
+    }
+    local vu16 = 0
+    pcall(function()
+        if not _G.StopEatingNuts then
+            vu6.PlayerGui.Interface.MainSG.HitMarker.SoundId = "rbxassetid://7479844209"
+        end
+    end)
+    local function vu22(p17, p18, p19)
+        local v20 = (p18 - p17).Unit
+        if p19 and 0 < p19 then
+            local v21 = p19 * ((p18 - p17).Magnitude / 100)
+            v20 = (p18 + Vector3.new(math.random(- v21 * 1000, v21 * 1000) / 1000, math.random(- v21 * 1000, v21 * 1000) / 1000, math.random(- v21 * 1000, v21 * 1000) / 1000) - p17).Unit
+        end
+        return v20 * 1000
+    end
+    local function vu28(p23, p24)
+        if # p23 < p24.ArgCountRequired then
+            return false
+        end
+        local v25 = next
+        local v26 = nil
+        while true do
+            local v27
+            v26, v27 = v25(p23, v26)
+            if v26 == nil then
+                break
+            end
+            if typeof(v27) == p24.Args[v26] then
+                vu16 = vu16 + 1
+            end
+        end
+        return vu16 >= p24.ArgCountRequired
+    end
+    local function vu32(p29)
+        local v30, v31 = vu8:WorldToScreenPoint(p29)
+        return Vector2.new(v30.X, v30.Y), v31
+    end
+    local function vu33()
+        return vu4:GetMouseLocation()
+    end
+    local function vu47()
+        local v34 = vu1
+        local v35, v36, v37 = ipairs(v34:GetPlayers())
+        local v38 = nil
+        local v39 = nil
+        while true do
+            local v40
+            v37, v40 = v35(v36, v37)
+            if v37 == nil then
+                break
+            end
+            if v40 ~= vu6 then
+                local v41 = v40.Character
+                if v41 then
+                    local v42 = v41:FindFirstChild("HumanoidRootPart")
+                    local v43 = v41:FindFirstChild("Humanoid")
+                    if v42 and (v43 and v43.Health > 0) then
+                        local v44, v45 = vu32(v42.Position)
+                        if v45 then
+                            local v46 = (vu33() - v44).Magnitude
+                            if v46 <= 2000 and (not v38 or v46 < v38) then
+                                v39 = v40
+                                v38 = v46
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        return v39
+    end
+    vu6.CharacterAdded:Connect(function(p48)
+        task.wait(0.5)
+        if not vu6.Backpack:FindFirstChild("Picker") then
+            local v49 = Instance.new("Tool")
+            v49.Name = "Picker"
+            v49.RequiresHandle = false
+            v49.CanBeDropped = false
+            v49.Parent = vu6.Backpack
+            v49.Activated:Connect(function()
+                if vu12 then
+                    vu12 = nil
+                else
+                    vu12 = vu47()
+                end
+            end)
+        end
+        p48.ChildAdded:Connect(function(p50)
+            if p50:IsA("Tool") then
+                vu14 = p50.Name
+            end
+        end)
+        p48.ChildRemoved:Connect(function(p51)
+            if p51:IsA("Tool") then
+                vu14 = nil
+            end
+        end)
+    end)
+    v7.ChildAdded:Connect(function(p52)
+        if p52:IsA("Tool") then
+            vu14 = p52.Name
+        end
+    end)
+    v7.ChildRemoved:Connect(function(p53)
+        if p53:IsA("Tool") then
+            vu14 = nil
+        end
+    end)
+    vu1.PlayerRemoving:Connect(function(p54)
+        if p54 == vu12 then
+            vu12 = nil
+            vu13 = nil
+        end
+    end)
+    v9.Activated:Connect(function()
+        if vu12 then
+            vu12 = nil
+        else
+            vu12 = vu47()
+        end
+    end)
+    coroutine.wrap(function()
+        vu2.RenderStepped:Connect(function()
+            local v55 = vu12
+            if v55 then
+                v55 = vu12.Character
+            end
+            if v55 then
+                v55 = v55:FindFirstChild("HumanoidRootPart")
+            end
+            if v55 then
+                if vu13 ~= v55 then
+                    vu13 = v55
+                    if vu10 then
+                        vu10:Destroy()
+                        vu10 = nil
+                        vu11 = nil
+                    end
+                    vu10 = Instance.new("Part")
+                    vu10.Name = "TargetCylinder"
+                    vu10.Shape = Enum.PartType.Cylinder
+                    vu10.Size = Vector3.new(0.1, 6, 6)
+                    vu10.Material = Enum.Material.Plastic
+                    vu10.Anchored = true
+                    vu10.CanCollide = false
+                    vu10.Parent = workspace.Blacklisted
+                    vu11 = Instance.new("Highlight")
+                    vu11.Name = "CylinderHighlight"
+                    vu11.Adornee = vu10
+                    vu11.FillColor = Color3.fromRGB(255, 105, 180)
+                    vu11.OutlineColor = Color3.fromRGB(186, 85, 211)
+                    vu11.FillTransparency = 0.5
+                    vu11.OutlineTransparency = 0
+                    vu11.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+                    vu11.Parent = vu10
+                end
+                if vu10 then
+                    vu10.CFrame = CFrame.new(vu13.Position - Vector3.new(0, vu13.Size.Y / 2 + 0.5, 0)) * CFrame.Angles(0, 0, math.rad(90))
+                end
+            else
+                vu13 = nil
+                if vu10 then
+                    vu10:Destroy()
+                    vu10 = nil
+                    vu11 = nil
+                end
+            end
+        end)
+    end)()
+    local vu56 = nil
+    vu56 = hookmetamethod(game, "__namecall", newcclosure(function(...)
+        local v57 = getnamecallmethod()
+        local v58 = {
+            ...
+        }
+        if v58[1] ~= workspace or (checkcaller() or (not vu12 or (not vu13 or (v57 ~= "Raycast" or not vu28(v58, vu15.Raycast))))) then
+            return vu56(...)
+        end
+        local v59 = v58[2]
+        local v60 = vu13.Position
+        if vu14 == "Double Barrel" or vu14 == "Tactical Shotgun" then
+            v58[3] = vu22(v59, v60, 6)
+        else
+            v58[3] = vu22(v59, v60)
+        end
+        return vu56(unpack(v58))
+    end))
+    local function v61()
+        setclipboard("discord.gg/dpDWv3pZZ9")
+        vu3:SetCore("SendNotification", {
+            Title = "Skibidistify",
+            Text = "Copied to Clipboard",
+            Duration = 1
+        })
+    end
+    local v62 = Instance.new("BindableFunction")
+    v62.OnInvoke = v61
+    local v63 = vu3
+    vu3.SetCore(v63, "SendNotification", {
+        Title = "Discord Server Link",
+        Text = "discord.gg/dpDWv3pZZ9",
+        Duration = 5,
+        Button1 = "Copy to Clipboard",
+        Callback = v62
+    })
+end
